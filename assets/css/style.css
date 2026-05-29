@@ -1,0 +1,290 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap');
+
+/* ─── Reset & Tokens ─────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg:           #f7f5f2;
+  --bg-nav:       #1a1714;
+  --bg-nav-hover: #2c2825;
+  --bg-nav-active:#3d342e;
+  --fg:           #1a1714;
+  --fg-nav:       #e8e0d8;
+  --fg-muted:     #9c8f85;
+  --accent:       #c9663a;
+  --border:       rgba(255,255,255,0.07);
+  --radius-sm:    8px;
+  --radius-md:    16px;
+  --radius-nav:   18px 0 0 18px;
+  --nav-w:        172px;
+  --shadow-nav:   -8px 0 40px rgba(0,0,0,0.18);
+  --transition:   0.2s cubic-bezier(0.4,0,0.2,1);
+}
+
+body.dark-mode {
+  --bg:           #19100a;
+  --bg-nav:       #2b1e14;
+  --bg-nav-hover: #3e2d20;
+  --bg-nav-active:#52392a;
+  --fg:           #f0e6d8;
+  --fg-muted:     #8a7a6e;
+  --accent:       #d97d50;
+}
+
+/* ─── Base ───────────────────────────────────────── */
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.65;
+  font-weight: 300;
+  transition: background var(--transition), color var(--transition);
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+}
+
+/* ─── Nav ────────────────────────────────────────── */
+#nav {
+  position: fixed;
+  top: 1.25rem;
+  right: 0;
+  z-index: 1000;
+}
+
+.navbar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: var(--bg-nav);
+  color: var(--fg-nav);
+  width: var(--nav-w);
+  min-height: calc(100vh - 2.5rem);
+  padding: 1.75rem 1.1rem;
+  border-radius: var(--radius-nav);
+  box-shadow: var(--shadow-nav);
+  transition: background var(--transition);
+  gap: 0.25rem;
+}
+
+/* subtle grain texture on nav */
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-nav);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #fff;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--accent);
+  margin-top: 6px;
+  border-radius: 2px;
+}
+
+.nav-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0;
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  gap: 2px;
+  flex: 1;
+  margin-top: 0.5rem;
+}
+
+.nav-links a {
+  color: var(--fg-nav);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  transition: background var(--transition), color var(--transition);
+  opacity: 0.75;
+  position: relative;
+}
+
+.nav-links a::before {
+  content: '';
+  width: 3px;
+  height: 0;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: height var(--transition);
+  flex-shrink: 0;
+}
+
+.nav-links a:hover {
+  background: var(--bg-nav-hover);
+  opacity: 1;
+}
+
+.nav-links a:hover::before {
+  height: 14px;
+}
+
+.nav-links a.active {
+  background: var(--bg-nav-active);
+  opacity: 1;
+  font-weight: 500;
+}
+
+.nav-links a.active::before {
+  height: 14px;
+}
+
+/* ─── Theme Toggle ───────────────────────────────── */
+.theme-toggle {
+  background: transparent;
+  color: var(--fg-nav);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.65rem;
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+  letter-spacing: 0.02em;
+}
+
+.theme-toggle:hover {
+  background: var(--bg-nav-hover);
+  border-color: rgba(255,255,255,0.25);
+}
+
+/* ─── Menu Toggle (mobile) ───────────────────────── */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  color: var(--fg-nav);
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0.2rem;
+}
+
+/* ─── Footer ─────────────────────────────────────── */
+footer {
+  background: var(--bg-nav);
+  color: var(--fg-muted);
+  text-align: center;
+  padding: 2.25rem 2rem;
+  margin-top: 5rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  transition: background var(--transition);
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.footer-theme-toggle {
+  border-color: rgba(255,255,255,0.12);
+}
+
+/* ─── Responsive ─────────────────────────────────── */
+@media (max-width: 768px) {
+  #nav {
+    position: sticky;
+    top: 0;
+    right: auto;
+  }
+
+  .navbar {
+    min-height: 0;
+    width: 100%;
+    padding: 1rem 1.25rem;
+    border-radius: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    gap: 0;
+  }
+
+  .navbar::before {
+    border-radius: 0;
+  }
+
+  .logo {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .logo span {
+    display: inline-block;
+    margin-top: 0;
+  }
+
+  .nav-actions {
+    align-items: center;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: var(--bg-nav);
+    padding: 0.75rem;
+    gap: 2px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    margin-top: 0;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
